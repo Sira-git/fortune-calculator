@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 8%;
+    --foreground: 0 0% 95%;
+    --card: 240 25% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 240 25% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 270 70% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 80% 70%;
+    --secondary: 240 20% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 240 20% 18%;
+    --muted-foreground: 240 10% 60%;
+    --accent: 280 60% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 20%;
+    --input: 240 20% 18%;
+    --ring: 270 70% 60%;
+    --radius: 0.75rem;
+
+    /* Custom fortune theme colors */
+    --gold-light: 45 100% 70%;
+    --gold: 45 100% 55%;
+    --gold-dark: 45 100% 40%;
+    --mystic-purple: 280 80% 65%;
+    --mystic-blue: 220 70% 60%;
+    --mystic-pink: 330 70% 65%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(270 70% 15%), hsl(240 30% 10%), hsl(280 60% 12%));
+    --gradient-card: linear-gradient(180deg, hsl(240 25% 15%), hsl(240 25% 10%));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--mystic-purple)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)), hsl(var(--gold-dark)));
+    --gradient-mystic: linear-gradient(135deg, hsl(var(--mystic-purple)), hsl(var(--mystic-blue)), hsl(var(--mystic-pink)));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(var(--primary) / 0.4);
+    --shadow-glow: 0 0 60px hsl(var(--primary-glow) / 0.3);
+    --shadow-card: 0 8px 32px hsl(240 30% 5% / 0.5);
+    --shadow-gold: 0 0 30px hsl(var(--gold) / 0.4);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border border-white/10 shadow-lg;
+    background-color: hsl(var(--card) / 0.8);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary-glow) / 0.6);
+  }
+
+  .gold-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .mystic-gradient-border {
+    position: relative;
+  }
+
+  .mystic-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-mystic);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden bg-secondary;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: var(--gradient-primary);
+  }
+}
